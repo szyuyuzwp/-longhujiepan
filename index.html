@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Longhu 龙虎解盘 — Zi Wei Dou Shu Chart Readings in English</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Longhu 龙虎解盘 — Zi Wei Dou Shu Chart Readings in English">
+<meta property="og:description" content="Twelve palaces, fourteen stars, one life written down. Chinese birth-chart readings in plain English. For entertainment only.">
+<meta name="twitter:card" content="summary">
+<meta name="description" content="Zi Wei Dou Shu, the Chinese Purple Star method, read palace by palace and written out in plain English. Twelve-palace written reports, prices, delivery times and a full sample reading. For entertainment only.">
+<!--
+  DEPLOYMENT NOTE — single file, free subdomain ready.
+  · This page is self-contained: all CSS is inline, and nothing is fetched from a
+    font service, a CDN, a script, or a local path. Upload it as index.html at the
+    root of your free subdomain (Netlify, Vercel, Cloudflare Pages and GitHub Pages
+    all serve it as-is).
+  · Exactly one internal link leaves the page: ./sample-reading-en.html, behind the
+    "Read the full sample reading" button and the Sample section. Upload that file
+    to the same folder or the button will 404. If you would rather not publish the
+    sample yet, delete that button and the "Sample" nav item; nothing else depends
+    on it.
+  · Every other link is an in-page #anchor or a mailto: to 515120618@qq.com.
+  · Deployment target: GitHub Pages project page,
+    https://szyuyuzwp.github.io/longhujiepan/ — commit this file as index.html at
+    the repository root and the site is live at that URL. The site root is
+    /longhujiepan/, so every internal reference here is relative
+    (sample-reading-en.html, #anchors, mailto:) and none begins with "/", which is
+    what keeps it working under a subpath. No .nojekyll, build step or config file
+    is required; keep the entertainment disclaimer block in every version.
+  · Brand: 龙虎解盘, written in English as Longhu (the pinyin of 龙虎) and glossed
+    once as "Dragon & Tiger". Replace both spellings together if you ever rename.
+-->
+<style>
+  :root{
+    --paper:#f7f3ec; --card:#fffdf9; --ink:#1e1b18; --soft:#3a342c;
+    --muted:#6b6357; --rule:#ddd2c0; --accent:#8d2f22;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--paper); color:var(--ink);
+    font:17px/1.72 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Songti SC","Noto Serif CJK SC",serif;
+    -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+  }
+  .wrap{max-width:840px;margin:0 auto;padding:0 26px}
+  .label{
+    font:600 11px/1.4 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin:0 0 14px;
+  }
+  a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(141,47,34,.28)}
+  a:hover{border-bottom-color:var(--accent)}
+
+  /* masthead */
+  .masthead{border-bottom:1px solid var(--rule);background:linear-gradient(180deg,#fbf8f2,#f7f3ec)}
+  .masthead .wrap{display:flex;flex-wrap:wrap;gap:18px;align-items:baseline;justify-content:space-between;padding-top:20px;padding-bottom:20px}
+  .brand{font-size:19px;letter-spacing:.04em}
+  .brand span{color:var(--muted);font-size:15px;letter-spacing:.02em}
+  nav{display:flex;flex-wrap:wrap;gap:18px;font:13px/1.4 ui-sans-serif,system-ui,sans-serif;letter-spacing:.03em}
+  nav a{color:var(--muted);border:0}
+  nav a:hover{color:var(--accent)}
+
+  /* hero */
+  .hero{padding:74px 0 60px;border-bottom:1px solid var(--rule)}
+  h1{font-size:clamp(32px,5.4vw,52px);line-height:1.08;letter-spacing:-.018em;font-weight:400;margin:0 0 26px;max-width:19ch}
+  .lede{font-size:clamp(18px,2.2vw,21px);line-height:1.62;color:var(--soft);margin:0;max-width:44ch}
+  .cta{display:flex;flex-wrap:wrap;gap:14px;margin:34px 0 0;align-items:center}
+  .btn{
+    display:inline-block;padding:13px 24px;border:1px solid var(--ink);border-radius:2px;
+    font:600 13px/1 ui-sans-serif,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;
+    background:var(--ink);color:#f7f3ec;
+  }
+  .btn:hover{background:#000;border-color:#000}
+  .btn.ghost{background:transparent;color:var(--ink);border-color:var(--rule)}
+  .btn.ghost:hover{border-color:var(--ink);background:rgba(255,255,255,.5)}
+  .disclaimer{
+    margin:38px 0 0;padding:16px 18px;border-left:2px solid var(--accent);
+    background:rgba(255,255,255,.55);font-size:14px;line-height:1.6;color:var(--muted);max-width:64ch;
+  }
+
+  section{padding:64px 0;border-bottom:1px solid var(--rule)}
+  section:last-of-type{border-bottom:0}
+  h2{font-size:clamp(24px,3.4vw,30px);line-height:1.2;font-weight:400;letter-spacing:-.01em;margin:0 0 10px}
+  .sub{color:var(--muted);font-size:16.5px;margin:0 0 34px;max-width:52ch}
+  p{max-width:64ch}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:38px}
+  .cols p{margin-top:0}
+
+  /* steps */
+  ol.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+  ol.steps li{counter-increment:s;position:relative;padding:0 0 26px 62px;border-bottom:1px dashed var(--rule)}
+  ol.steps li:last-child{border-bottom:0;padding-bottom:0}
+  ol.steps li::before{
+    content:"0" counter(s);position:absolute;left:0;top:-2px;
+    font:400 15px/1 ui-sans-serif,system-ui,sans-serif;color:var(--accent);letter-spacing:.08em;
+  }
+  ol.steps h3{margin:0 0 4px;font:600 15px/1.5 ui-sans-serif,system-ui,sans-serif;letter-spacing:.01em}
+  ol.steps p{margin:0;color:var(--soft);font-size:16px}
+
+  /* palaces grid */
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(238px,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule)}
+  .cell{background:var(--card);padding:20px 20px 22px}
+  .cell .zh{display:block;font-size:19px;letter-spacing:.06em;color:var(--accent);margin-bottom:2px}
+  .cell .en{display:block;font:600 12px/1.5 ui-sans-serif,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);margin-bottom:9px}
+  .cell p{margin:0;font-size:15px;line-height:1.62;color:var(--soft);max-width:none}
+
+  /* stars */
+  .star{display:grid;grid-template-columns:170px 1fr;gap:26px;padding:17px 0;border-top:1px solid var(--rule)}
+  .star:first-of-type{border-top:1px solid var(--rule)}
+  .star h3{margin:0;font:600 15px/1.45 ui-sans-serif,system-ui,sans-serif;letter-spacing:.01em}
+  .star h3 em{display:block;font-style:normal;font-weight:400;color:var(--muted);font-size:13px;letter-spacing:.06em;margin-top:2px}
+  .star p{margin:0;font-size:15.5px;line-height:1.66;color:var(--soft)}
+
+  /* quote */
+  blockquote{
+    margin:0;padding:30px 32px;background:var(--card);border:1px solid var(--rule);
+    font-size:18.5px;line-height:1.7;color:var(--soft);
+  }
+  blockquote p{margin:0 0 14px;max-width:none}
+  blockquote p:last-child{margin-bottom:0}
+  blockquote cite{display:block;margin-top:18px;font:600 11px/1.5 ui-sans-serif,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-style:normal}
+
+  /* pricing */
+  .tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:start}
+  .tier{background:var(--card);border:1px solid var(--rule);padding:26px 22px 24px;display:flex;flex-direction:column;height:100%}
+  .tier.featured{border-color:var(--ink);box-shadow:0 2px 0 var(--ink)}
+  .tier .name{font:600 11px/1.4 ui-sans-serif,system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin:0 0 12px}
+  .tier .price{font-size:34px;line-height:1;letter-spacing:-.02em;margin:0 0 2px}
+  .tier .price small{font-size:14px;letter-spacing:0;color:var(--muted);margin-left:4px}
+  .tier .turn{font:12px/1.5 ui-sans-serif,system-ui,sans-serif;color:var(--muted);letter-spacing:.04em;margin:0 0 18px;text-transform:uppercase}
+  .tier ul{list-style:none;margin:0 0 20px;padding:0;font-size:15px;line-height:1.6;color:var(--soft);flex:1}
+  .tier li{padding:7px 0 7px 16px;position:relative;border-top:1px solid #eee7db}
+  .tier li:first-child{border-top:0}
+  .tier li::before{content:"—";position:absolute;left:0;color:var(--rule)}
+  .tier .btn{display:block;text-align:center;padding:12px 10px}
+
+  /* table */
+  table{width:100%;border-collapse:collapse;font-size:15px;margin:0}
+  th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+  th{font:600 11px/1.5 ui-sans-serif,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--ink)}
+  td:last-child,th:last-child{text-align:right;white-space:nowrap}
+
+  /* faq */
+  details{border-top:1px solid var(--rule);padding:16px 0}
+  details:first-of-type{border-top:1px solid var(--ink)}
+  summary{cursor:pointer;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:20px;align-items:baseline}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";color:var(--accent);font-size:18px;line-height:1}
+  details[open] summary::after{content:"–"}
+  details p{margin:12px 0 0;font-size:16px;color:var(--soft);max-width:60ch}
+
+  /* order */
+  .order{background:#221e1a;color:#eee6da;border:0}
+  .order h2{color:#fff}
+  .order .sub{color:#b9ac9b}
+  .order a{color:#e8b6a6;border-bottom-color:rgba(232,182,166,.35)}
+  .order ol{counter-reset:o;list-style:none;padding:0;margin:0}
+  .order li{counter-increment:o;padding:0 0 18px 44px;position:relative;font-size:16px;color:#ded3c3;max-width:60ch}
+  .order li::before{content:counter(o);position:absolute;left:0;top:0;font:600 12px/1.9 ui-sans-serif,system-ui,sans-serif;color:#e8b6a6;letter-spacing:.1em}
+
+  footer{padding:44px 0 60px;font-size:13.5px;line-height:1.7;color:var(--muted)}
+  footer p{max-width:70ch}
+  .rule{height:1px;background:var(--rule);margin:26px 0}
+
+  @media (max-width:760px){
+    .cols{grid-template-columns:1fr;gap:26px}
+    .tiers{grid-template-columns:1fr}
+    .star{grid-template-columns:1fr;gap:4px}
+    section{padding:48px 0}
+    .hero{padding:52px 0 44px}
+    td:last-child,th:last-child{text-align:left;white-space:normal}
+  }
+</style>
+</head>
+<body>
+
+<div class="masthead">
+  <div class="wrap">
+    <div class="brand">Longhu 龙虎解盘 <span>· Dragon &amp; Tiger Zi Wei Dou Shu readings in English</span></div>
+    <nav>
+      <a href="#method">The method</a>
+      <a href="#palaces">Twelve palaces</a>
+      <a href="#stars">Fourteen stars</a>
+      <a href="#sample">Sample</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </div>
+</div>
+
+<div class="hero">
+  <div class="wrap">
+    <p class="label">Zi Wei Dou Shu · 紫微斗數</p>
+    <h1>Twelve palaces, fourteen stars, one life written down.</h1>
+    <p class="lede">Zi Wei Dou Shu — "Purple Star Astrology" — has been used in China for roughly a thousand years to describe a life as twelve rooms. Send me a birth record. I build the chart, read it room by room, and write it out in plain English: four thousand words, one document, no fortune-cookie sentences.</p>
+    <p class="cta">
+      <a class="btn" href="#pricing">See the three readings</a>
+      <a class="btn ghost" href="#sample">Read the sample</a>
+    </p>
+    <p class="disclaimer">For entertainment purposes only. A reading is a work of interpretation, not a diagnosis, a legal opinion, or an investment recommendation. Nothing here predicts the future with certainty, and nothing here should be used to make medical, legal, or financial decisions.</p>
+  </div>
+</div>
+
+<section id="method">
+  <div class="wrap">
+    <p class="label">What this is</p>
+    <h2>The chart is a map, not a verdict.</h2>
+    <div class="cols">
+      <div>
+        <p>A birth chart in this system is a grid of twelve positions. Each position stands for one department of a life — money, work, partnership, the body, the family you came from, the company you keep. Stars are placed into those positions according to rules that were fixed centuries before anyone thought to ask whether they were scientific. They are not. They are a grammar.</p>
+        <p>The grammar is old and precise, and it does something a personality quiz cannot: it forces contradictions into the same document. You get to be cautious in one room and reckless in another, because the chart says so and because people are like that.</p>
+      </div>
+      <div>
+        <p>What you receive is a written reading — not a phone call, not a screenshot from an app, not a paragraph generated in three seconds. Between three and five thousand words, depending on the tier, laid out palace by palace, in English that assumes you have never heard of any of this.</p>
+        <p>A lot of what is sold online is produced automatically and reads like it. Mine is written by a person who has spent forty years learning how to make a sentence carry weight, and who will not use the word "energy" as a substitute for thinking.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="label">Process</p>
+    <h2>How a reading is made</h2>
+    <p class="sub">Four steps, five to seven business days, one document at the end.</p>
+    <ol class="steps">
+      <li>
+        <h3>The record</h3>
+        <p>You fill in the intake form: date of birth, hour of birth, city of birth, and the time zone that city was using on that date. The hour is not optional decoration — it decides where the Life Palace sits. If you do not know it, say so and we will deal with it (see the FAQ).</p>
+      </li>
+      <li>
+        <h3>The chart</h3>
+        <p>I convert your date to the Chinese lunar calendar, set the twelve palaces, place the fourteen major stars and the supporting ones, and mark the four transformations that belong to your birth year. This part is arithmetic. It is also where most cheap readings quietly go wrong.</p>
+      </li>
+      <li>
+        <h3>The reading</h3>
+        <p>Then I write. Each palace gets its own section, and the sections are allowed to argue with each other, because a life is not twelve separate lives. Where the chart is ambiguous I say so instead of inventing certainty.</p>
+      </li>
+      <li>
+        <h3>Delivery</h3>
+        <p>A PDF and a web page, five business days for the standard reading. One round of written follow-up questions is included; ask anything about what I wrote and I will answer in prose, not in riddles.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section id="palaces">
+  <div class="wrap">
+    <p class="label">The twelve palaces · 十二宮</p>
+    <h2>Twelve rooms</h2>
+    <p class="sub">The chart is a house. Each palace is a room, and the star that lands in it is the temperament of that room. These are the twelve, in the order a reading usually takes them.</p>
+    <div class="grid">
+      <div class="cell"><span class="zh">命宮</span><span class="en">Life Palace</span><p>The seat of the chart. Not "your personality" — the way you behave when nobody is asking anything of you, and the shape your life keeps returning to.</p></div>
+      <div class="cell"><span class="zh">兄弟宮</span><span class="en">Siblings Palace</span><p>Brothers and sisters, close cousins, the peers you grew up beside, and the role in the family you were cast in before you could object.</p></div>
+      <div class="cell"><span class="zh">夫妻宮</span><span class="en">Spouse Palace</span><p>Partnership: what you are drawn to, what you keep running into, and the gap between the two. Read alongside the Life Palace, never alone.</p></div>
+      <div class="cell"><span class="zh">子女宮</span><span class="en">Children Palace</span><p>Children, and also the things you birth: books, companies, students, the younger people you end up responsible for.</p></div>
+      <div class="cell"><span class="zh">財帛宮</span><span class="en">Wealth Palace</span><p>How money actually arrives — salary, fee, windfall, slow accumulation — and what you do with it once it is in the room.</p></div>
+      <div class="cell"><span class="zh">疾厄宮</span><span class="en">Vitality Palace</span><p>Stamina, appetite, sleep, the places where strain settles. Described in traditional vocabulary only. This is not a medical reading and must never be used as one.</p></div>
+      <div class="cell"><span class="zh">遷移宮</span><span class="en">Travel Palace</span><p>The version of you that appears outside your own city, and the question of whether your life happens where you were born or somewhere else.</p></div>
+      <div class="cell"><span class="zh">僕役宮</span><span class="en">Friends &amp; Staff Palace</span><p>Colleagues, employees, collaborators, the people who help you and the people who cost you. Also your talent for being helped.</p></div>
+      <div class="cell"><span class="zh">官祿宮</span><span class="en">Career Palace</span><p>Work as vocation rather than paycheck: what you are good at, what you are willing to be seen doing, and how much of yourself you are prepared to spend on it.</p></div>
+      <div class="cell"><span class="zh">田宅宮</span><span class="en">Property Palace</span><p>Home, the family base, the rooms you keep, and your instinct for whether to hold a place or leave it.</p></div>
+      <div class="cell"><span class="zh">福德宮</span><span class="en">Inner Life Palace</span><p>What you do with your own company. Pleasure, dread, faith, the taste that has nothing to do with income and everything to do with whether a day was worth having.</p></div>
+      <div class="cell"><span class="zh">父母宮</span><span class="en">Parents Palace</span><p>Parents and elders, and the larger authorities — schools, employers, institutions — you measure yourself against without noticing.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="stars">
+  <div class="wrap">
+    <p class="label">The fourteen major stars · 十四主星</p>
+    <h2>Fourteen temperaments</h2>
+    <p class="sub">Every chart uses the same fourteen. What changes is where they land and what else is standing next to them. The Chinese epithets are given so you can follow along when a chart is put in front of you; the English is how I read them.</p>
+
+    <div class="star"><h3>Zi Wei 紫微<em>The Emperor</em></h3><p>Authority. Where this star sits, you want the final word, or you want someone worthy to have it. It confers dignity and a certain stiffness; emperors do not do casual well.</p></div>
+    <div class="star"><h3>Tian Ji 天機<em>The Strategist</em></h3><p>Movement and calculation. A mind that runs ahead of events and is occasionally wrong about them. Excellent for planning, dangerous for sleeping.</p></div>
+    <div class="star"><h3>Tai Yang 太陽<em>The Sun</em></h3><p>Visibility and generosity, and the bill that comes with both. This star gives away light; whether it is thanked for that is a different palace's problem.</p></div>
+    <div class="star"><h3>Wu Qu 武曲<em>The Marshal</em></h3><p>Money and execution. The blunt competence that finishes things, and the social cost of being the one who finishes them. Traditionally the star of wealth earned rather than inherited.</p></div>
+    <div class="star"><h3>Tian Tong 天同<em>The Blessed Idler</em></h3><p>Comfort, appetite, good fortune that arrives without struggle. Read generously it is contentment; read honestly it can be a talent for avoiding the difficult thing until it becomes urgent.</p></div>
+    <div class="star"><h3>Lian Zhen 廉貞<em>The Diplomat</em></h3><p>Rules, negotiation, the line between principle and advantage. A star that knows how institutions work and is not sentimental about them.</p></div>
+    <div class="star"><h3>Tian Fu 天府<em>The Treasury</em></h3><p>Storage and stability. The ability to keep what has been accumulated — money, reputation, a household — and a preference for the long, unglamorous middle of things.</p></div>
+    <div class="star"><h3>Tai Yin 太陰<em>The Moon</em></h3><p>Interiority, memory, taste. The life that happens at night and the parts of it that never make it into conversation. Traditionally associated with mothers and with property held quietly.</p></div>
+    <div class="star"><h3>Tan Lang 貪狼<em>The Desire Star</em></h3><p>Appetite and charm. The polymath's restlessness, the pleasure taken in learning a new thing badly before learning it well. Also the star of wanting more than the room offers.</p></div>
+    <div class="star"><h3>Ju Men 巨門<em>The Great Gate</em></h3><p>Speech. The mouth as a door that swings both ways: eloquence, argument, the sentence that wins the meeting and the one that costs you the friend.</p></div>
+    <div class="star"><h3>Tian Xiang 天相<em>The Minister</em></h3><p>Service and protocol. The trusted second who makes the institution run, and who is often better at the work than the person whose name is on it.</p></div>
+    <div class="star"><h3>Tian Liang 天梁<em>The Elder</em></h3><p>Protection and duty. The obligation to be the grown-up in the room, to take the difficult phone call, to be right about the thing everyone else would rather not say.</p></div>
+    <div class="star"><h3>Qi Sha 七殺<em>The Blade</em></h3><p>Decisiveness. The willingness to end something — a job, a habit, a version of your life — before the replacement is ready. Fast, clean, expensive.</p></div>
+    <div class="star"><h3>Po Jun 破軍<em>The Breaker</em></h3><p>Demolition and reinvention. Change that is chosen rather than suffered, and the mess that always precedes the new thing being any good.</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="label">Also in the room</p>
+    <h2>The four transformations, and the ten-year clock</h2>
+    <div class="cols">
+      <div>
+        <p>Each birth year carries four <em>transformations</em> — 四化 — that attach to specific stars and change how they behave. Prosperity 化祿 makes a star generous; Authority 化權 makes it political; Reputation 化科 makes it visible and well spoken of; Friction 化忌 makes it the place where the argument happens. Two people with identical charts but different birth years are not having the same life.</p>
+        <p>Charts are also read against time. Each palace rules a decade — 大限 — and the decade you are living through decides which rooms are lit. Then the current year is layered on top, which is why a reading can tell you that this year is a bad year to move and a good year to publish, without claiming to know what will happen to you.</p>
+      </div>
+      <div>
+        <p>What this means in practice: a full reading is not a personality profile. Half of it is about sequence — which decade ended, which one is running, what the chart says is available to you now that was not available five years ago.</p>
+        <p>I will not tell you what to do. The chart describes weather, not orders. But if you are deciding between two things and the chart is loud about one of them, you will hear about it in plain sentences, with the reasoning shown.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="sample">
+  <div class="wrap">
+    <p class="label">Sample</p>
+    <h2>What the writing looks like</h2>
+    <p class="sub">An excerpt from a demonstration reading. The birth record behind it is invented — it exists so you can judge the prose and the depth before you pay for anything.</p>
+    <blockquote>
+      <p>Two stars share your Life Palace and they are not friends. Wu Qu is the marshal: money earned rather than inherited, execution, the blunt edge of competence. Tian Fu is the treasury: storage, patience, the long unglamorous middle of things. Put them in the same room and you get a person who is unusually good at building a reserve and slightly embarrassed to spend it. You will pay for a course without blinking and then hesitate three weeks over a coat.</p>
+      <p>This is where the chart gets loud. Zi Wei — the emperor — and Tian Xiang — the minister — share the Career Palace, and the classical reading of that pairing is almost embarrassingly specific: the person hired to assist ends up running the thing. Not by plotting. Because the person who was supposed to run it kept asking her what to do, and eventually stopped pretending otherwise.</p>
+      <cite>Sample reading — demonstration only · full text below</cite>
+    </blockquote>
+    <p class="cta"><a class="btn ghost" href="sample-reading-en.html">Read the full sample reading</a></p>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap">
+    <p class="label">Pricing</p>
+    <h2>Three readings</h2>
+    <p class="sub">Prices are in US dollars. Payment is by invoice — Payoneer or PayPal — and is due before writing begins.</p>
+
+    <div class="tiers">
+      <div class="tier">
+        <p class="name">The Chart</p>
+        <p class="price">$120</p>
+        <p class="turn">5 business days</p>
+        <ul>
+          <li>Full twelve-palace written report, roughly 3,800–4,200 words</li>
+          <li>All fourteen major stars and the supporting stars placed and read</li>
+          <li>The four transformations for your birth year</li>
+          <li>Your ten-year cycles, past and current, with the next one dated</li>
+          <li>PDF plus a plain web page you can keep</li>
+          <li>One round of written follow-up questions</li>
+        </ul>
+        <a class="btn ghost" href="#order">Order</a>
+      </div>
+
+      <div class="tier featured">
+        <p class="name">The Chart &amp; the Conversation</p>
+        <p class="price">$210</p>
+        <p class="turn">6 business days</p>
+        <ul>
+          <li>Everything in The Chart</li>
+          <li>A recorded 60-minute video call to walk through the reading</li>
+          <li>Your three questions answered in depth, in writing, after the call</li>
+          <li>Fourteen days of email follow-up</li>
+          <li>A second pass on any palace you want argued further</li>
+        </ul>
+        <a class="btn" href="#order">Order</a>
+      </div>
+
+      <div class="tier">
+        <p class="name">The Long View</p>
+        <p class="price">$360</p>
+        <p class="turn">7 business days · priority</p>
+        <ul>
+          <li>Everything in The Chart &amp; the Conversation</li>
+          <li>Month-by-month forecast for the next twelve months</li>
+          <li>Notes on the two decades ahead, not just the current one</li>
+          <li>A 90-day check-in call, recorded</li>
+          <li>Priority scheduling — your chart starts the day payment clears</li>
+        </ul>
+        <a class="btn ghost" href="#order">Order</a>
+      </div>
+    </div>
+
+    <div class="rule"></div>
+
+    <h3 style="font:600 13px/1.5 ui-sans-serif,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#6b6357;margin:0 0 14px">Add-ons</h3>
+    <table>
+      <thead><tr><th>Extra</th><th>Price</th></tr></thead>
+      <tbody>
+        <tr><td>Birth-time rectification — the chart is tested against six dated events to find the hour</td><td>$30</td></tr>
+        <tr><td>One additional palace, read in full (beyond the twelve already covered)</td><td>—</td></tr>
+        <tr><td>Compatibility reading — two charts, read against each other</td><td>$90</td></tr>
+        <tr><td>48-hour rush, when the calendar allows it</td><td>+$45</td></tr>
+        <tr><td>Traditional Chinese edition, delivered alongside the English</td><td>+$40</td></tr>
+      </tbody>
+    </table>
+    <p style="margin-top:20px;font-size:14.5px;color:#6b6357">Every palace is already included in all three readings, so there is no "extra palace" to buy — the line is left blank on purpose, to keep the price list honest.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="label">Fit</p>
+    <h2>Who this is for, and who it is not for</h2>
+    <div class="cols">
+      <div>
+        <p><strong>It is for</strong> people who are curious about a system older than they are, and who would rather read four thousand considered words than watch a thirty-second video. People who have had a chart read before and were handed a printout of keywords. People writing a novel, a memoir, or a character, who want a foreign grammar for describing a life.</p>
+      </div>
+      <div>
+        <p><strong>It is not for</strong> anyone who wants medical, legal, or financial decisions made for them. It is not a substitute for a doctor, a lawyer, an accountant, or a therapist, and I will decline those questions and say why, in writing, rather than answer them sideways. It is also not for anyone who needs a promise about the future. I cannot give one and would not trust anyone who does.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <p class="label">Questions</p>
+    <h2>Frequently asked</h2>
+
+    <details><summary>I don't know what time I was born. Can I still get a reading?</summary>
+      <p>Yes, with a caveat. The hour decides where the Life Palace falls, so without it the chart is not the chart — it is one of twelve possibilities. Two options: a birth-time rectification, where I test candidate hours against six or seven dated events from your life ($30, and it usually works); or a reduced reading that treats what the chart can honestly say from the date alone, at a lower price. I will not quietly invent an hour to make the document look complete.</p></details>
+
+    <details><summary>Do you predict the future?</summary>
+      <p>No. The chart describes tendencies and timing in a traditional vocabulary; it does not know what will happen, and neither do I. What a reading can do is tell you that a period is traditionally read as turbulent, which is useful information about your own expectations even if it is not prophecy.</p></details>
+
+    <details><summary>Will you tell me something bad?</summary>
+      <p>If the chart has a hard room in it, I will say so plainly — that is what you are paying for — but I will not manufacture dread for effect, and I will not present a difficulty without also showing what the chart says about it. Readings that trade in fear are the reason this field has the reputation it has.</p></details>
+
+    <details><summary>Can you advise me on an illness, a lawsuit, or an investment?</summary>
+      <p>No, and I will say so in the document rather than writing around it. Those are professional matters, and a Chinese astrological chart is not evidence in any of them. The Vitality Palace is read as a description of rhythm and strain in traditional terms, not as a medical opinion.</p></details>
+
+    <details><summary>What if my birth data turns out to be wrong?</summary>
+      <p>Tell me and I will rebuild the chart at no charge. That is the one thing I will always redo for free: an error in the arithmetic is not your problem.</p></details>
+
+    <details><summary>How do twins work?</summary>
+      <p>Two people born minutes apart share almost everything in this system, which is exactly why the reading has to lean on the parts that differ — the hour, the direction of the decade cycles, and the plain fact of two people living one chart differently. I will say honestly where the chart runs out.</p></details>
+
+    <details><summary>What do you do with my birth data?</summary>
+      <p>It is used to build your chart and nothing else. It is not resold, not published, and not used as an example. If you want it deleted after delivery, ask and it is deleted.</p></details>
+
+    <details><summary>How do I pay, and what is the refund policy?</summary>
+      <p>By invoice — Payoneer or PayPal, both in US dollars. Payment in full before writing begins. Cancel before I start and you are refunded in full; once the reading has been delivered it is not refundable, because it cannot be un-read. If I have misread your birth data, the rebuild is free.</p></details>
+
+    <details><summary>Can I get it in Chinese, or in another language?</summary>
+      <p>Traditional Chinese can be delivered alongside the English for $40. English is the working language of this page; if you need another language, ask before ordering and I will tell you honestly whether I can do it well.</p></details>
+  </div>
+</section>
+
+<section id="order" class="order">
+  <div class="wrap">
+    <p class="label" style="color:#e8b6a6">Order</p>
+    <h2>How to begin</h2>
+    <p class="sub">No checkout cart, no account. One email starts it.</p>
+    <ol>
+      <li>Write to <a href="mailto:515120618@qq.com">515120618@qq.com</a> with the reading you want, or order through the platform listing if you found me there.</li>
+      <li>I reply with an invoice and the intake form — date, hour, city of birth, and the time zone that city used on that date.</li>
+      <li>You pay by Payoneer or PayPal. Your chart enters the queue the day the payment clears, and you get the delivery date in writing.</li>
+      <li>The reading arrives as a PDF and a web page, with one round of written follow-up included.</li>
+    </ol>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="rule"></div>
+    <p><strong>For entertainment purposes only.</strong> Zi Wei Dou Shu is a traditional system of interpretation. It is not science, it is not a diagnostic tool, and it is not advice of any professional kind — medical, psychological, legal, or financial. No outcome is guaranteed, and no statement on this page should be read as a prediction of specific future events. You are responsible for the decisions you make.</p>
+    <p>Readings are written in English. All birth data is kept confidential and deleted on request.</p>
+    <p>© 2026 Longhu 龙虎解盘. All readings are original written work and may not be reproduced without permission. Enquiries: <a href="mailto:515120618@qq.com">515120618@qq.com</a>.</p>
+  </div>
+</footer>
+
+</body>
+</html>

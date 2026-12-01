@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sample Reading — Longhu 龙虎解盘 · Zi Wei Dou Shu, Twelve Palaces</title>
+<meta name="description" content="A full demonstration reading of a fictional Zi Wei Dou Shu birth chart, written in plain English, palace by palace — from the Life Palace to the year ahead. For entertainment only; the birth record is invented and no medical, legal or financial advice is given.">
+<!--
+  DEMONSTRATION FILE — self-contained, upload beside the landing page.
+  · The birth record below is invented, and the chart was calculated for that
+    invented record. It exists so a buyer can judge the writing and the depth
+    before paying. Never present it as a real client's reading.
+  · All CSS is inline; nothing is fetched. The only links are mailto: to
+    515120618@qq.com.
+  · Brand: 龙虎解盘, written in English as Longhu (the pinyin of 龙虎), glossed
+    once as "Dragon & Tiger". Replace both spellings together if you rename.
+-->
+<style>
+  :root{
+    --paper:#f8f4ec; --page:#fffdf8; --ink:#1d1a17; --soft:#3b352d;
+    --muted:#6f665a; --rule:#ddd1bd; --accent:#8a2e20; --seal:#b4402c;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font:17.5px/1.78 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Songti SC","Noto Serif CJK SC",serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .sheet{max-width:820px;margin:0 auto;padding:0 28px 96px}
+
+  /* demo banner */
+  .demo{
+    background:#241f1a;color:#f0e5d5;text-align:center;padding:11px 20px;
+    font:600 11px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+    letter-spacing:.2em;text-transform:uppercase;
+  }
+  .demo span{color:#e0a48f}
+
+  /* title block */
+  header.title{padding:60px 0 34px;border-bottom:2px solid var(--ink)}
+  .kicker{
+    font:600 11px/1.5 ui-sans-serif,system-ui,sans-serif;letter-spacing:.22em;
+    text-transform:uppercase;color:var(--accent);margin:0 0 20px;
+  }
+  h1{font-size:clamp(30px,4.6vw,44px);line-height:1.12;letter-spacing:-.015em;font-weight:400;margin:0 0 18px}
+  h1 em{font-style:italic;color:var(--muted)}
+  .standfirst{font-size:19px;line-height:1.66;color:var(--soft);margin:0;max-width:54ch}
+
+  /* record */
+  .record{
+    margin:34px 0 0;background:var(--page);border:1px solid var(--rule);padding:24px 26px;
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:20px 26px;
+  }
+  .record div span{
+    display:block;font:600 10px/1.5 ui-sans-serif,system-ui,sans-serif;
+    letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:5px;
+  }
+  .record div strong{font-weight:400;font-size:15.5px;display:block;line-height:1.5}
+
+  /* sections */
+  section{padding:52px 0;border-bottom:1px solid var(--rule)}
+  section:last-of-type{border-bottom:0}
+  h2{
+    font-size:clamp(21px,2.8vw,26px);line-height:1.3;font-weight:400;margin:0 0 6px;
+    letter-spacing:-.005em;
+  }
+  .zh{font-size:15px;color:var(--accent);letter-spacing:.14em;margin:0 0 22px;display:block}
+  .stars{
+    font:600 11px/1.6 ui-sans-serif,system-ui,sans-serif;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--muted);margin:0 0 24px;padding-bottom:14px;border-bottom:1px solid var(--rule);
+  }
+  p{margin:0 0 20px;max-width:62ch}
+  p.drop::first-letter{
+    float:left;font-size:64px;line-height:.82;padding:8px 10px 0 0;color:var(--accent);font-weight:400;
+  }
+  h3.sub-head{
+    font:600 12px/1.5 ui-sans-serif,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--muted);margin:34px 0 14px;
+  }
+
+  /* table */
+  .tablewrap{overflow-x:auto;border:1px solid var(--rule);background:var(--page);margin:30px 0 10px}
+  table{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.5;min-width:560px}
+  th,td{text-align:left;padding:10px 14px;border-bottom:1px solid #ece3d4;vertical-align:top}
+  thead th{
+    font:600 10px/1.5 ui-sans-serif,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--muted);border-bottom:1px solid var(--ink);background:#fbf7ee;white-space:nowrap;
+  }
+  tbody tr:last-child td{border-bottom:0}
+  td.pal{white-space:nowrap}
+  td.pal b{font-weight:600;font-size:14px}
+  td.pal i{display:block;font-style:normal;color:var(--accent);font-size:13px;letter-spacing:.08em}
+  td.dec{white-space:nowrap;color:var(--muted);font-size:13.5px}
+  .chartnote{font-size:13.5px;color:var(--muted);margin:10px 0 0;max-width:70ch}
+
+  .callout{
+    border-left:2px solid var(--accent);background:rgba(255,255,255,.6);
+    padding:18px 22px;margin:26px 0;font-size:16px;color:var(--soft);
+  }
+  .callout p:last-child{margin-bottom:0}
+  .callout strong{font-weight:600}
+
+  .pull{
+    margin:36px 0;padding:0 0 0 24px;border-left:1px solid var(--ink);
+    font-size:21px;line-height:1.6;color:var(--ink);max-width:52ch;font-style:italic;
+  }
+
+  footer{padding:44px 0 0;margin-top:30px;border-top:2px solid var(--ink);font-size:13.5px;line-height:1.75;color:var(--muted)}
+  footer p{max-width:70ch}
+  .seal{
+    display:inline-block;margin-top:26px;padding:12px 16px;border:1px solid var(--seal);color:var(--seal);
+    font:600 10px/1.6 ui-sans-serif,system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;
+  }
+  @media (max-width:640px){
+    .sheet{padding:0 20px 72px}
+    header.title{padding:42px 0 26px}
+    section{padding:40px 0}
+    p{max-width:none}
+    .pull{font-size:18.5px}
+  }
+</style>
+</head>
+<body>
+
+<div class="demo">Demonstration reading <span>·</span> fictional birth record <span>·</span> not a real person's chart</div>
+
+<div class="sheet">
+
+<header class="title">
+  <p class="kicker">Longhu 龙虎解盘 · sample reading · 紫微斗數</p>
+  <h1>Twelve rooms, and the one you keep <em>coming back to</em>.</h1>
+  <p class="standfirst">A complete twelve-palace reading, written the way yours will be written: one room at a time, in English, with the contradictions left in. Read it as a sample of the writing rather than as a reading of anyone living.</p>
+
+  <div class="record">
+    <div><span>Subject</span><strong>Female — "R." (invented)</strong></div>
+    <div><span>Birth record</span><strong>14 March 1989, 06:40</strong></div>
+    <div><span>Place</span><strong>Portland, Oregon, USA</strong></div>
+    <div><span>Lunar date</span><strong>己巳 year, 2nd month, 7th day · 卯 hour</strong></div>
+    <div><span>Five-element phase</span><strong>Water, second phase (水二局)</strong></div>
+    <div><span>Life Palace</span><strong>Zi 子 · Wu Qu &amp; Tian Fu</strong></div>
+    <div><span>Body Palace</span><strong>Wu 午 · Qi Sha</strong></div>
+    <div><span>Reading date</span><strong>November 2026 · age 37</strong></div>
+  </div>
+</header>
+
+<section>
+  <h2>Before the reading</h2>
+  <p>Three notes on how to read what follows, because a chart read badly is worse than no chart at all.</p>
+  <p><strong>First, the palaces are rooms, not predictions.</strong> Each one describes a department of a life. A star in a room sets the temperament of that room; it does not announce an event. When the chart is loud, I say the chart is loud. When it is silent, I say that too, and there is more silence in most charts than the people who sell readings like to admit.</p>
+  <p><strong>Second, the contradictions are the reading.</strong> Anyone can produce twelve paragraphs of flattery, one per palace. The useful part is where two rooms disagree — where the Life Palace says one thing and the Career Palace says another — because that is where a person actually lives.</p>
+  <p><strong>Third, this is entertainment.</strong> Zi Wei Dou Shu is a traditional system of interpretation, roughly a thousand years old, and it is not evidence about anything. It is not a medical opinion, a legal opinion, or an investment recommendation, and it does not know what will happen to you. Read it as you would read a horoscope written by someone who respects you: with interest, and with your own judgement switched on.</p>
+</section>
+
+<section>
+  <h2>The chart</h2>
+  <span class="zh">命盤 · twelve palaces, fourteen major stars</span>
+  <p>Stars are listed as they fall in each palace. The four transformations of the birth year are marked in brackets. The right column is the decade ruled by that palace, with the years it covers.</p>
+
+  <div class="tablewrap">
+  <table>
+    <thead>
+      <tr><th>Palace</th><th>Branch</th><th>Stars</th><th>Decade</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="pal"><b>Life</b><i>命宮</i></td><td>Zi 子</td><td>Wu Qu [Prosperity], Tian Fu, Tian Kui</td><td class="dec">2–11 · 1990–1999</td></tr>
+      <tr><td class="pal"><b>Siblings</b><i>兄弟宮</i></td><td>Hai 亥</td><td>Tian Tong, Tian Ma</td><td class="dec">12–21 · 2000–2009</td></tr>
+      <tr><td class="pal"><b>Spouse</b><i>夫妻宮</i></td><td>Xu 戌</td><td>Po Jun</td><td class="dec">22–31 · 2010–2019</td></tr>
+      <tr><td class="pal"><b>Children</b><i>子女宮</i></td><td>You 酉</td><td>You Bi</td><td class="dec">32–41 · 2020–2029</td></tr>
+      <tr><td class="pal"><b>Wealth</b><i>財帛宮</i></td><td>Shen 申</td><td>Lian Zhen, Tian Yue, Di Kong</td><td class="dec">42–51 · 2030–2039</td></tr>
+      <tr><td class="pal"><b>Vitality</b><i>疾厄宮</i></td><td>Wei 未</td><td>Wen Chang, Wen Qu [Friction], Qing Yang</td><td class="dec">52–61 · 2040–2049</td></tr>
+      <tr><td class="pal"><b>Travel</b><i>遷移宮</i></td><td>Wu 午</td><td>Qi Sha, Lu Cun, Huo Xing</td><td class="dec">62–71 · 2050–2059</td></tr>
+      <tr><td class="pal"><b>Friends</b><i>僕役宮</i></td><td>Si 巳</td><td>Tian Liang [Reputation], Zuo Fu, Tuo Luo</td><td class="dec">72–81 · 2060–2069</td></tr>
+      <tr><td class="pal"><b>Career</b><i>官祿宮</i></td><td>Chen 辰</td><td>Zi Wei, Tian Xiang</td><td class="dec">—</td></tr>
+      <tr><td class="pal"><b>Property</b><i>田宅宮</i></td><td>Mao 卯</td><td>Tian Ji, Ju Men</td><td class="dec">—</td></tr>
+      <tr><td class="pal"><b>Inner life</b><i>福德宮</i></td><td>Yin 寅</td><td>Tai Yang, Tan Lang [Authority], Di Jie</td><td class="dec">—</td></tr>
+      <tr><td class="pal"><b>Parents</b><i>父母宮</i></td><td>Chou 丑</td><td>Tai Yin, Ling Xing</td><td class="dec">—</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="chartnote">The decades run in one direction only, so only eight of the twelve palaces ever rule a ten-year period in a normal lifetime. The four that do not are ruled out here rather than padded with invention.</p>
+</section>
+
+<section>
+  <h2>I · The Life Palace</h2>
+  <span class="zh">命宮 · 子 · 武曲 天府 天魁</span>
+  <p class="stars">Wu Qu [Prosperity] · Tian Fu · Tian Kui</p>
+
+  <p class="drop">Two stars share your Life Palace and they are not friends. Wu Qu is the marshal: money earned rather than inherited, execution, the blunt edge of competence. Tian Fu is the treasury: storage, patience, the long unglamorous middle of things. Put them in the same room and you get a person who is unusually good at building a reserve and slightly embarrassed to spend it. You will pay for a course without blinking and then hesitate three weeks over a coat.</p>
+
+  <p>The palace sits in Zi, the first branch, the middle of the night. In this system that position says your centre of gravity is interior — that you do your real thinking somewhere between one and three in the morning, and that the decisions everyone else watches you make were actually made hours earlier, in a room they were not in.</p>
+
+  <p>Tian Kui is the third star and the smallest, and it changes the tone of the other two. Tian Kui is the noble helper: the person who arrives with the introduction you needed, the one who answers an email you had no right to expect an answer to. Charts with this star in the Life Palace tend to advance through people rather than through applications. You will describe your own career as a series of lucky breaks. It is partly true. It is also the story people tell when they would rather not take credit for being good.</p>
+
+  <p>Here is the cost, and the chart is not subtle about it. Wu Qu does not negotiate and Tian Fu does not advertise. Both are bad at asking. You will underprice yourself for years, not out of modesty but out of a genuine belief that the work should speak first — and the work does speak, quietly, in a room where nobody with a budget is standing.</p>
+
+  <div class="pull">The Life Palace is not your personality. It is the shape your life keeps returning to when nobody is directing it.</div>
+</section>
+
+<section>
+  <h2>II · The Career Palace</h2>
+  <span class="zh">官祿宮 · 辰 · 紫微 天相</span>
+  <p class="stars">Zi Wei · Tian Xiang</p>
+
+  <p>This is where the chart gets loud. Zi Wei — the emperor — and Tian Xiang — the minister — share the Career Palace, and the classical reading of that pairing is almost embarrassingly specific: the person hired to assist ends up running the thing. Not by plotting. Because the person who was supposed to run it kept asking her what to do, and eventually stopped pretending otherwise.</p>
+
+  <p>The friction inside the pairing is worth spelling out. Zi Wei wants final authority and is not shy about it; Tian Xiang is the star of service and protocol and finds ambition slightly vulgar. You have both. Which means you have spent years describing your ambition as "just wanting things to work", and you have meant it, and it has also been a way of getting the authority without being seen to want it.</p>
+
+  <p>Career sits opposite Partnership across the chart — Chen and Xu, directly facing. This axis is one of the most reliable features of the whole system: work and love are wired to the same switch, and when one takes, the other notices. Not because you are bad at balance. Because the two rooms are the same corridor.</p>
+
+  <p>What this palace is good at: institutions. Zi Wei and Tian Xiang together are the picture of someone who understands how a hierarchy works, who is trusted inside one, and who is unusually good at the part of the job that never appears in the title. What it is bad at: the pitch, the self-promotion, the sentence that begins with "I led". You will need a person who can say that sentence for you, and — see Tian Kui in the Life Palace — you will probably find one.</p>
+</section>
+
+<section>
+  <h2>III · The Wealth Palace</h2>
+  <span class="zh">財帛宮 · 申 · 廉貞 天鉞 地空</span>
+  <p class="stars">Lian Zhen · Tian Yue · Di Kong</p>
+
+  <p>Lian Zhen is the diplomat: rules, contracts, negotiation, the ability to work inside someone else's procedure without losing your temper. In the Wealth Palace it says something specific about how money reaches you — through institutions, agreements, other people's paperwork. Salary, fee, settlement, retainer. Not the windfall, not the lucky bet, not the thing you invent in a garage.</p>
+
+  <p>Tian Yue is the second of the two noble helpers in this chart — the other one is in your Life Palace — and in the Wealth Palace it reads as the reference rather than the introduction. Money arrives because someone vouched for you. Keep track of who, and thank them properly; the chart suggests the account is longer than you think.</p>
+
+  <p>Then Di Kong, the void, and this is the honest part of the reading. Di Kong empties. In the Wealth Palace it does not mean poverty; it means the room has a hole in the floor and money passes through it rather than settling. Not from carelessness. Di Kong makes the number abstract — you can hold a complicated idea in your head and lose track of a bank balance. What the star does to a wealth palace is make the work feel more real than the money.</p>
+
+  <div class="callout">
+    <p><strong>The unglamorous fix the chart actually supports:</strong> automate the transfer on the day the money arrives, before you have had time to feel anything about it. Di Kong does not defeat a standing order. It defeats resolve.</p>
+  </div>
+
+  <p>One more thing, because it belongs to 2026 and I will come back to it: Lian Zhen is the star that the year 2026 transforms into Friction. Hold that thought for the last section.</p>
+</section>
+
+<section>
+  <h2>IV · The Spouse Palace</h2>
+  <span class="zh">夫妻宮 · 戌 · 破軍</span>
+  <p class="stars">Po Jun</p>
+
+  <p>One star, and it is the breaker. Po Jun in the Spouse Palace is not a curse and it is not a divorce prediction; it is a description of the shape your partnerships take. You do not do gradual. Things begin at full volume — the fast friendship, the year that compresses three years, the move in the first month — and when they end, they end decisively, because you have never been willing to stay inside something that has stopped being true.</p>
+
+  <p>Other people read that as ruthlessness. What it actually is, in this chart, is a low tolerance for the gap between what a relationship is and what it says it is. You will forgive almost anything except being asked to pretend.</p>
+
+  <p>Because the Spouse Palace faces the Career Palace directly, the two have to be read together. The partners who work are the ones who understand that your work is not a rival to the relationship but the place where your attention goes when it is captured — and that this is not a comment on how much you love them. The partners who do not work are the ones who ask you to choose, which, with Po Jun in the room, is the one question that reliably produces the ending they were afraid of.</p>
+
+  <p>What I would say to you plainly, if this were your chart: you are not difficult to love. You are difficult to keep up with, and you have mistaken the second for the first for most of your adult life.</p>
+</section>
+
+<section>
+  <h2>V · The Travel Palace, and the Body Palace</h2>
+  <span class="zh">遷移宮 · 午 · 七殺 祿存 火星 ｜ 身宮</span>
+  <p class="stars">Qi Sha · Lu Cun · Huo Xing — and the Body Palace sits here</p>
+
+  <p>Your Body Palace falls in Wu, in the Travel Palace, and that is one of the more consequential placements in the chart. The Body Palace describes where the second half of a life gravitates — the room you end up living in, whatever your twenties were organised around. Here it sits with Qi Sha, the blade, and Lu Cun, the store of wealth, and Huo Xing, the spark that starts things.</p>
+
+  <p>Read together: you are better abroad than at home. The version of you that appears outside your own city is faster, harder, luckier, and — this is the part people do not expect — more patient, because foreignness forces a kind of attention that familiarity does not. Lu Cun in this palace says the money and the move are connected. Qi Sha says you will decide suddenly and be right, and that the suddenness will alarm everyone who was not in the room.</p>
+
+  <p>Huo Xing is the small violent star, and small is the operative word: it does not bring catastrophe, it brings the flare — the temper that arrives and leaves inside ninety seconds, the idea that seizes you at a red light. In the Travel Palace it reads as the trip you book on a Thursday, and the fact that those trips have repeatedly turned out to matter.</p>
+
+  <p>If you are deciding whether to stay somewhere, the chart's answer is unusually blunt: this is not a chart that stays. Whether that is a good thing depends entirely on what you are leaving, which is not in the chart.</p>
+</section>
+
+<section>
+  <h2>VI · The Vitality Palace</h2>
+  <span class="zh">疾厄宮 · 未 · 文昌 文曲〔化忌〕擎羊</span>
+  <p class="stars">Wen Chang · Wen Qu [Friction] · Qing Yang</p>
+
+  <p>Read this section in traditional vocabulary or skip it — but do not read it as a medical opinion, because it is not one. Zi Wei Dou Shu describes rhythm and strain; it does not diagnose, and a chart is not evidence about a body.</p>
+
+  <p>Wen Chang and Wen Qu are the two literacy stars, and Wen Qu here carries the birth year's Friction transformation. What that combination describes is a mind that does not stop at night: the sentence you rewrote in your head at 2 a.m., the conversation you replayed with better arguments, the low hum of unfinished thinking that keeps the lights on longer than the body wanted. Qing Yang — the blade — adds the quality of that strain: it is sharp and it is fast, which is why you can go hard for three weeks and then wonder why the fourth is unbearable.</p>
+
+  <p>The traditional remedy is unromantic and it is the same in every century: end the day before the thinking does. Not with discipline, which the chart says you have in surplus and spend elsewhere. With a boundary — a fixed hour, a room without a screen, a walk that is not a podcast. Wen Qu transformed by Friction is not calmed by resolve; it is calmed by interruption.</p>
+</section>
+
+<section>
+  <h2>VII · The Inner Life Palace</h2>
+  <span class="zh">福德宮 · 寅 · 太陽 貪狼〔化權〕地劫</span>
+  <p class="stars">Tai Yang · Tan Lang [Authority] · Di Jie</p>
+
+  <p>The Inner Life Palace describes what you do with your own company — pleasure, dread, faith, the thing that decides whether a day was worth having. Yours holds the Sun and the Desire Star, and the first thing to say is that this is a hungry combination. Tai Yang wants to be seen. Tan Lang wants more of everything. Neither is remotely interested in a quiet life.</p>
+
+  <p>Tan Lang carries the birth year's Authority transformation, which in this palace is a specific and slightly uncomfortable thing: your appetite has a title. You want to be the one who decides what is good — taste, standards, the direction of the thing — and you are usually right about it, which makes the wanting easier to defend and harder to see.</p>
+
+  <p>And then Di Jie, the void that takes. In the Inner Life Palace this is the one genuinely difficult placement in an otherwise fortunate chart: the fear that the pleasure will not arrive, or will arrive and turn out to be insufficient. It is the reason you keep a full calendar and the reason a free Sunday can feel like a verdict. The star does not go away. What the chart offers is the observation that Di Jie is loudest in the absence of work and quietest in the middle of it — which is not a cure, but it is a direction.</p>
+</section>
+
+<section>
+  <h2>VIII · The Property Palace, and the decade you are in</h2>
+  <span class="zh">田宅宮 · 卯 · 天機 巨門</span>
+  <p class="stars">Tian Ji · Ju Men — and the decade 2020–2029</p>
+
+  <p>Tian Ji is the strategist: movement, calculation, a mind that runs ahead of events. Ju Men is speech and argument. In the Property Palace that pairing has a very particular texture — houses that are discussed more than settled, leases negotiated line by line, and a home that is never quite finished because part of you is still planning the next one. Not instability. Restlessness with paperwork.</p>
+
+  <p>This palace is also the decade you are living through. The ten-year period that runs from 2020 to 2029 lands in Mao, on Tian Ji and Ju Men, which means an entire decade organised around the question of where you live and what you are willing to say out loud. Tian Ji makes it a decade of relocation and re-planning; Ju Men makes it a decade in which the arguments you had been avoiding get had. Neither is gentle. Both are useful.</p>
+
+  <p>The classical advice for this pairing is to decide in writing. Ju Men argues in the room and Tian Ji re-plans at three in the morning; put the decision on paper and both stars settle. This is also, incidentally, why people in this decade of their chart tend to start writing things down — journals, plans, letters they do not send.</p>
+</section>
+
+<section>
+  <h2>IX · The remaining rooms</h2>
+  <span class="zh">父母 · 兄弟 · 子女 · 僕役</span>
+
+  <h3 class="sub-head">Parents · 父母宮 · 丑 · Tai Yin, Ling Xing</h3>
+  <p>Tai Yin in the Parents Palace is the moon: a parent who was present in the way that quiet people are present, whose feeling showed in what was done rather than said. Ling Xing adds the small bell — the news that arrives all at once. Read together: a household where the important things were conveyed sideways, and where you learned very early to read a room instead of asking it a question.</p>
+
+  <h3 class="sub-head">Siblings · 兄弟宮 · 亥 · Tian Tong, Tian Ma</h3>
+  <p>Tian Tong is ease, the blessed idler; Tian Ma is the horse, distance, the one who leaves. Siblings or the people who functioned as siblings: the relationship that costs little and asks little, conducted across a distance that everyone has agreed not to discuss. There is affection here and very little friction, which in this system is its own kind of information.</p>
+
+  <h3 class="sub-head">Children · 子女宮 · 酉 · You Bi</h3>
+  <p>You Bi is the right-hand assistant, a helper star, and it sits alone in the Children Palace. Alone is not empty: a single supporting star in this room usually describes children — or the creative work you treat as a child — arriving later than planned and with more support than you expected. It is a mild placement, and mild is worth reporting honestly rather than inflating.</p>
+
+  <h3 class="sub-head">Friends &amp; Staff · 僕役宮 · 巳 · Tian Liang [Reputation], Zuo Fu, Tuo Luo</h3>
+  <p>Tian Liang is the elder and carries the birth year's Reputation transformation: you acquire a reputation through the people you look after, and you will be the grown-up in rooms where nobody assigned you the job. Zuo Fu is the helper who stays; Tuo Luo is the helper who drags — the collaborator who costs you two months and teaches you the thing you needed to learn. Both are in the room. Both are the same job.</p>
+</section>
+
+<section>
+  <h2>X · The four transformations</h2>
+  <span class="zh">四化 · 己年</span>
+
+  <p>Every birth year carries four transformations, and they attach to specific stars, changing how those stars behave. They are the difference between two people with the same chart and different lives.</p>
+
+  <p><strong>Wu Qu, Prosperity.</strong> In your Life Palace. The most useful transformation in the chart, and the least dramatic: money follows execution. Not luck, not genius — the thing finished, the invoice sent, the promise kept.</p>
+
+  <p><strong>Tan Lang, Authority.</strong> In the Inner Life Palace. Your appetite has a title, and people defer to your taste more than you realise. It is a real asset and it will not survive being used carelessly.</p>
+
+  <p><strong>Tian Liang, Reputation.</strong> In the Friends Palace. You are known for the people you take care of. This is the transformation that makes a career outlive a job title.</p>
+
+  <p><strong>Wen Qu, Friction.</strong> In the Vitality Palace. The one place in the chart where the machine grinds: the thinking that will not stop, the sentence you rewrite, the 2 a.m. conversation. Everything difficult in this chart is gathered here, and it is a small room.</p>
+</section>
+
+<section>
+  <h2>XI · The decades</h2>
+  <span class="zh">大限 · 十年一宮</span>
+
+  <p>Each palace rules ten years. The chart is read chronologically, which is why the same document can tell you that a period five years ago was about one thing and the period you are in now is about another.</p>
+
+  <p><strong>22–31 · Xu · Po Jun.</strong> A decade of rupture and reinvention, and it did what it said on the tin: the endings that were chosen rather than suffered. Po Jun in a decade is either the demolition or the rebuilding, depending on whether you were holding the tools.</p>
+
+  <p><strong>32–41 · Mao · Tian Ji and Ju Men (2020–2029, current).</strong> Where you are now: a decade of relocation, re-planning, and arguments that had been postponed. Tian Ji moves, Ju Men speaks. Most of what has felt like turbulence in the last few years is this pairing doing its ordinary work.</p>
+
+  <p><strong>42–51 · Chen · Zi Wei and Tian Xiang (2030–2039).</strong> The decade that finally gives you the title. The emperor and the minister, in the Career Palace's own branch, ruled for ten years — the chart's clearest picture of authority arriving at the age when you have stopped needing to be told you deserve it.</p>
+
+  <p><strong>52–61 · Shen · Lian Zhen, Tian Yue, Di Kong.</strong> A decade of institutions and negotiation, and of the void in the wealth palace finally being addressed — by which time the standing order will either be a habit or a regret.</p>
+
+  <p>Beyond that the decades are listed in the table and read the same way. I do not forecast a life forty years out; the chart is not that precise, and neither is anyone who tells you it is.</p>
+</section>
+
+<section>
+  <h2>XII · The year ahead</h2>
+  <span class="zh">流年 · 2026 丙午</span>
+
+  <p>The year 2026 puts its own palace in Wu, on top of your Travel Palace and your Body Palace — Qi Sha, Lu Cun, Huo Xing. A year of decisive action, and not a patient one. Things get ended, applications get sent, a decision that has been circling for two years lands because a spark finally reaches it. Lu Cun in the year palace says the money side is live; Huo Xing says it happens fast.</p>
+
+  <p>The year's own transformations, read against your chart, add three specifics:</p>
+
+  <p><strong>Tian Tong, Prosperity, in the Siblings Palace.</strong> Ease arrives through a peer or a sibling — the relationship that has cost little starts paying. Help you did not ask for, from someone at your own level rather than above it.</p>
+
+  <p><strong>Tian Ji, Authority, in the Property Palace.</strong> The decade's restlessness gets a decision-making mandate. If a move, a purchase, or a renegotiation has been hovering, 2026 is the year the chart supports signing rather than deliberating.</p>
+
+  <p><strong>Lian Zhen, Friction, in the Wealth Palace.</strong> The one caution in the year, and it is specific: friction with money that comes through rules — a contract clause, a fee nobody explained, an institution's procedure. Lian Zhen in friction does not cost you a fortune; it costs you an afternoon and your temper. Read the terms. All of them. Twice.</p>
+
+  <p>And Wen Chang, Reputation, in the Vitality Palace: the year rewards documentation of your own body and habits — the appointments kept, the sleep logged, the boundary written down where you can see it. Unglamorous, and the chart is unusually direct about it.</p>
+</section>
+
+<section>
+  <h2>What the chart does not say</h2>
+  <span class="zh">結語</span>
+
+  <p>A good reading should end by admitting its edges. This chart does not say whether you will be happy. It does not know what you will do for a living in five years, and it has no opinion about your health that a doctor should hear. It cannot tell you whether the person you are thinking about is the right one; it can only tell you that you are wired to find out by moving rather than by waiting, which you already knew.</p>
+
+  <p>What it does say, in a dozen different rooms, is that this is a chart of execution — Wu Qu in the Life Palace, the emperor in the Career Palace, the blade in the Body Palace. Your difficulty is not capacity. It is that you have spent a long time waiting to be given a title before behaving as though you had one, and the chart, read plainly, says the title was never the thing that was going to arrive first.</p>
+
+  <p>That is not a prediction. It is a reading — an interpretation of an old grammar, offered for entertainment, in the hope that a sentence in it is more useful than the same sentence said kindly by a friend.</p>
+
+  <div class="seal">Longhu 龙虎解盘 · written for entertainment only</div>
+</section>
+
+<footer>
+  <p><strong>Demonstration document.</strong> The birth record behind this reading is invented, and the chart was calculated for that invented record. It is published only so that a prospective client can judge the writing and the depth of a full reading before ordering. It is not a reading of any living person, and no part of it should be taken as one.</p>
+  <p><strong>For entertainment purposes only.</strong> Zi Wei Dou Shu is a traditional system of interpretation, not a science. Nothing in this document is medical, psychological, legal, or financial advice, and nothing here predicts or guarantees a specific future outcome. No statement should be used to make a decision about health, money, or law.</p>
+  <p>© 2026 Longhu 龙虎解盘. Original written work; may not be reproduced without permission. Approximately 4,200 words. To order a reading of your own: <a href="mailto:515120618@qq.com" style="color:#8a2e20;border-bottom:1px solid rgba(138,46,32,.3);text-decoration:none">515120618@qq.com</a>.</p>
+</footer>
+
+</div>
+</body>
+</html>
